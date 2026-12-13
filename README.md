@@ -40,13 +40,12 @@ Domain: `office.local` (NetBIOS `OFFICE`).
 
 ## What was built
 
-| Stage | Summary | Evidence |
-|---|---|---|
-| 1. Router and segments | OPNsense with routing, NAT and DNS across two segments | T00 |
-| 2. Windows domain | AD DS, DHCP with relay across segments, OU and group design, NTFS-restricted shares, drive mapping by GPO | T01-T04 |
-| 3. Application server | SSH key-only login, UFW default deny, Docker Compose stack, Nginx reverse proxy with HTTPS, tightened firewall rules | T05-T13 |
-| 4. Backup and restore | Nightly database dump to an SMB share by a least-privilege service account, systemd timer, restore test | T14-T16 |
-
+| Stage | Summary | Guide | Evidence |
+|---|---|---|---|
+| 1. Router and segments | OPNsense with routing, NAT and DNS across two segments | [Stage_1](docs/stage-1-router-and-segments.md) | T00 |
+| 2. Windows domain | AD DS, DHCP with relay across segments, OU and group design, NTFS-restricted shares, drive mapping by GPO | [Stage_2](docs/stage-2-active-directory.md) | T01-T04 |
+| 3. Application server | SSH key-only login, UFW default deny, Docker Compose stack, Nginx reverse proxy with HTTPS, tightened firewall rules | [Stage_3](docs/stage-3-app-server.md) | T05-T13 |
+| 4. Backup and restore | Nightly database dump to an SMB share by a least-privilege service account, systemd timer, restore test | [Stage_4](docs/stage-4-backup-and-restore.md) | T14-T16 |
 ## Key design decisions
 
 - **DHCP relay instead of a second DHCP server.** Broadcasts do not cross routers, so OPNsense relays STAFF requests to the domain controller.
