@@ -83,6 +83,6 @@ Secrets (`.env`, credentials, private keys, firewall configuration exports) are 
 ## Author
 
 **Rizky Ananda**
-Informatics student aiming for a Cloud Engineer role through a system administration path.
+Informatics student building a system administration foundation, with Cloud Engineer as the long-term goal.
 
 - LinkedIn: [[Rizky Ananda]](https://www.linkedin.com/in/rizky-ananda-b1bb07342/)
