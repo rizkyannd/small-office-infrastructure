@@ -85,4 +85,4 @@ Secrets (`.env`, credentials, private keys, firewall configuration exports) are 
 **Rizky Ananda**
 Informatics student aiming for a Cloud Engineer role through a system administration path.
 
-- LinkedIn: [[LinkedIn URL]](https://www.linkedin.com/in/rizky-ananda-b1bb07342/)
+- LinkedIn: [[Rizky Ananda]](https://www.linkedin.com/in/rizky-ananda-b1bb07342/)
