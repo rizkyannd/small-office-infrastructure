@@ -130,7 +130,7 @@ icacls C:\Shares\Staff /grant "Administrators:(OI)(CI)F" "SYSTEM:(OI)(CI)F" "OFF
 | `ipconfig` shows `Connection-specific DNS Suffix: office.local` but `Primary Dns Suffix` is empty | The adapter suffix comes from DHCP option 015 and does not mean the computer is in the domain. The primary suffix is set by the domain join | Join the domain, then check again |
 | Network view in File Explorer is empty, while `\\srv-dc01\Staff` opens | Network discovery uses broadcasts, which do not cross the router, and `srv-dc01` is in another segment | Open shares by UNC path, or map them with Group Policy |
 | Domain user cannot sign in: "your domain isn't available" | A first sign-in with a domain account needs a domain controller, because no credentials are cached yet. The DC or the router in front of it was not running | Start `rtr-fw01`, then `srv-dc01`, wait for the services, then sign in |
-| Workstation comes up with a different address after a boot while the DC was off | The workstation could not reach the DHCP server to renew its lease | Boot in order: router, domain controller, workstations |
+| Workstation comes up with a 169.254.x.x address after a boot while the DC was off | The workstation could not reach the DHCP server (the DC), so Windows gave itself an automatic private address (APIPA) | Boot in order: router, domain controller, workstations, then run ipconfig /renew |
 
 ## Limitations
 
