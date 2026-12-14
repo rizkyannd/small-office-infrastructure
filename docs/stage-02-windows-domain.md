@@ -9,7 +9,7 @@ Provide centralized identity, DNS, DHCP and file sharing for the STAFF network f
 | Decision | Choice | Reason |
 |---|---|---|
 | Domain name | `office.local` (NetBIOS `OFFICE`) | Short and clear for a lab. See Limitations for the `.local` caveat |
-| Domain controller network | One network adapter, on the SERVER segment | A DC with two adapters registers both addresses in DNS, and clients can receive the wrong one. An earlier lab registered the NAT address `10.0.2.15` this way |
+| Domain controller network | One network adapter, on the SERVER segment | A DC with two adapters registers both addresses in DNS, and clients can receive the wrong one. |
 | DNS | Zone `office.local` on the DC, forwarder to the router (`192.168.20.1`) | Clients ask one server for both internal names and internet names. The router resolves everything else |
 | DHCP location | On the DC, with a relay on OPNsense | Broadcasts do not cross routers. The relay forwards STAFF requests to the DC as unicast, so no second DHCP server is needed |
 | DHCP scope | `192.168.10.50 – 192.168.10.200`, exclusion `192.168.10.51 – 192.168.10.99` | A reservation must lie inside the scope. The exclusion keeps the dynamic pool at `.100 – .200` and leaves `.50` for the admin workstation |
@@ -53,7 +53,7 @@ Rename-Computer -NewName "srv-dc01" -Restart
 
 ### 4. DHCP relay on OPNsense
 
-`Services > DHCRelay > Configuration`:
+`Services > DHCPRelay > Configuration`:
 
 - Destination: name `DC`, server `192.168.20.10`.
 - Relay: interface `STAFF`, destination `DC`, enabled.
